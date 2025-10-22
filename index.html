@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Disease Detection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #d4fc79, #96e6a1);
+            font-family: "Poppins", sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        h1 {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #2d6a4f;
+        }
+        p.subtitle {
+            color: #52796f;
+            margin-bottom: 25px;
+        }
+        .form-control {
+            border-radius: 12px;
+            border: 2px solid #b7e4c7;
+        }
+        .btn-success {
+            background: linear-gradient(90deg, #40916c, #52b788);
+            border: none;
+            border-radius: 12px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 128, 0, 0.3);
+        }
+        .result-box {
+            background: #e9f5ec;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1b4332;
+            border-left: 5px solid #52b788;
+        }
+        .preview-img {
+            max-width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 2px solid #b7e4c7;
+            display: none;
+        }
+        .spinner-border {
+            display: none;
+            margin-top: 20px;
+            color: #40916c !important;
+        }
+        footer {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #52796f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍅Plant Disease Detection</h1>
+        <p class="subtitle">Upload a tomato leaf image to detect its disease</p>
+<form id="uploadForm" action="/" method="post" enctype="multipart/form-data">
+            <div class="mb-3">
+                <input class="form-control" type="file" name="file" id="fileInput" accept="image/*" required>
+            </div>
+            <button class="btn btn-success" type="submit">🔍 Predict</button>
+        </form>
+        <div class="spinner-border" role="status" id="loadingSpinner">
+            <span class="visually-hidden">Loading...</span>
+        </div>
+        <img id="previewImage" class="preview-img" alt="Preview">
+        {% if prediction %}
+        <div class="result-box">
+            🌿 Predicted Disease: <br>
+            <span class="text-success">{{ prediction }}</span>
+        </div>
+        {% endif %}
+        <footer>Made with 💚 using TensorFlow</footer>
+    </div>
+
+    <script>
+        const form = document.getElementById('uploadForm');
+        const spinner = document.getElementById('loadingSpinner');
+        const preview = document.getElementById('previewImage');
+        const input = document.getElementById('fileInput');
+        input.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+            }
+        });
+        form.addEventListener('submit', function() {
+            spinner.style.display = 'inline-block';
+        });
+    </script>
+</body>
+</html>
